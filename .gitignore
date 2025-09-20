@@ -1,0 +1,6 @@
+.pytest_cache
+.venv
+.virtual_documents
+.ipynb_checkpoints
+__pycache__
+.DS_Store

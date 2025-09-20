@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "primeverse"
+version = "0.0.1"
+description = "Primeverse — Structured Chaos: a friendly number theory base layer with optional viz & extensions"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Primeverse authors"}]
+dependencies = []
+
+[project.optional-dependencies]
+viz = ["matplotlib>=3.7", "plotly>=5.22", "pandas>=2.0"]
+opt = []
+dev = ["jupyterlab>=4.0", "pytest", "ruff"]
+
+[project.urls]
+Homepage = "https://example.com/primeverse"
+Repository = "https://example.com/primeverse"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/primeverse"]

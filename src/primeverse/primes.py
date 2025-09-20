@@ -4,8 +4,9 @@ import random
 # --- Miller-Rabin primality ---
 # Deterministic bases for 64-bit integers
 _MR_BASES_64 = (2, 3, 5, 7, 11, 13, 17)
+_MR_DET64_BASES = (2, 325, 9375, 28178, 450775, 9780504, 1795265022)
 
-def _miller_rabin(n:int) -> bool:
+def _miller_rabin(n:int, bases=_MR_BASES_64) -> bool:
     if n < 2:
         return False
     small_primes = [2,3,5,7,11,13,17,19,23,29]
@@ -18,7 +19,7 @@ def _miller_rabin(n:int) -> bool:
     while d % 2 == 0:
         d //= 2
         s += 1
-    for a in _MR_BASES_64:
+    for a in bases:
         if a % n == 0:
             continue
         x = pow(a, d, n)
@@ -34,6 +35,9 @@ def _miller_rabin(n:int) -> bool:
 
 def is_prime(n:int) -> bool:
     return _miller_rabin(n)
+
+def is_prime_det64(n: int) -> bool:
+    return _miller_rabin(n, _MR_DET64_BASES)
 
 # --- simple sieve for generating primes up to limit ---
 def primes(limit:int):

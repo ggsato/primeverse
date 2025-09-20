@@ -3,7 +3,7 @@ Primeverse — Structured Chaos
 
 Folding chaos into a universe of primes.
 """
-from .primes import is_prime, primes, factor
+from .primes import is_prime, is_prime_det64, primes, factor
 from .nt import phi, tau, sigma, mobius, carmichael
 
 class IntN(int):
